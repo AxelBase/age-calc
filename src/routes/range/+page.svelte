@@ -70,16 +70,23 @@
       </div>
 
       <div class="row g-4 mb-4" in:fly={{ y: 30, duration: 800, delay: 200 }}>
+
+        <!-- START -->
         <div class="col-md-6">
-          <div class="glass-card h-100 p-4 border-0">
+          <div class="glass-card h-100 p-4 border-0 input-section">
             <h5 class="fw-bold mb-3 d-flex align-items-center gap-2">
               <i class="bi bi-calendar-check text-primary"></i> Start Point
             </h5>
-            <CustomDatePicker bind:selectedDate={startDate} />
+
+            <div class="date-picker-wrapper">
+              <CustomDatePicker bind:selectedDate={startDate} />
+            </div>
             
             <div class="form-check form-switch mt-4">
               <input class="form-check-input" type="checkbox" id="includeTimeStart" bind:checked={includeTime}>
-              <label class="form-check-label small fw-medium" for="includeTimeStart">Include exact time</label>
+              <label class="form-check-label small fw-medium" for="includeTimeStart">
+                Include exact time
+              </label>
             </div>
 
             {#if includeTime}
@@ -90,12 +97,16 @@
           </div>
         </div>
 
+        <!-- END -->
         <div class="col-md-6">
-          <div class="glass-card h-100 p-4 border-0">
+          <div class="glass-card h-100 p-4 border-0 input-section">
             <h5 class="fw-bold mb-3 d-flex align-items-center gap-2">
               <i class="bi bi-calendar-x text-primary"></i> End Point
             </h5>
-            <CustomDatePicker bind:selectedDate={endDate} />
+
+            <div class="date-picker-wrapper">
+              <CustomDatePicker bind:selectedDate={endDate} />
+            </div>
             
             {#if includeTime}
               <div class="mt-3 pt-3 border-top" transition:slide>
@@ -106,7 +117,9 @@
         </div>
       </div>
 
-      <div class="glass-card p-4 mb-5 border-0" in:fly={{ y: 30, duration: 800, delay: 400 }}>
+      <!-- UNITS -->
+      <div class="glass-card p-4 mb-5 border-0 result-wrapper"
+           in:fly={{ y: 30, duration: 800, delay: 400 }}>
         <h6 class="fw-bold mb-3">Measurement Units</h6>
         <UnitSelector bind:selectedUnits={selectedUnits} />
       </div>
@@ -131,6 +144,7 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+
   .btn-back {
     text-decoration: none;
     font-weight: 600;
@@ -139,9 +153,44 @@
     padding: 10px 20px;
     border-radius: 50px;
   }
+
   .btn-back:hover {
     color: var(--color-accent);
     background: var(--glass-bg);
     transform: translateX(-5px);
+  }
+
+  /* ========================= */
+  /* FIX: Date Picker Stacking */
+  /* ========================= */
+
+  .input-section {
+    position: relative;
+    z-index: 200;
+    overflow: visible;
+  }
+
+  .result-wrapper {
+    position: relative;
+    z-index: 50;
+  }
+
+  .date-picker-wrapper {
+    position: relative;
+    z-index: 1000;
+  }
+
+  /* Works for most custom pickers */
+  :global(.date-picker-dropdown),
+  :global(.flatpickr-calendar),
+  :global(.datepicker),
+  :global(.calendar-dropdown) {
+    position: absolute;
+    z-index: 9999 !important;
+  }
+
+  /* Prevent clipping from glass hover transforms */
+  :global(.glass-card) {
+    overflow: visible;
   }
 </style>

@@ -126,6 +126,20 @@
         </div>
       </div>
 
+            <section class="py-5" in:fade={{ delay: 200 }}>
+        <div class="glass-card p-4 p-md-5 text-center segway-card">
+          <h3 class="fw-bold mb-3 text-accent">Need More Than Age?</h3>
+          <p class="lead text-muted mb-4">
+            Calculate the exact duration between <strong>any two dates</strong> — perfect for
+            anniversaries, project timelines, contracts, or historical milestones.
+          </p>
+
+          <a href="{base}/range" class="btn btn-primary px-5 py-3">
+            Open Custom Date Range Calculator →
+          </a>
+        </div>
+      </section>
+
       <section id="about" class="py-5">
         <div class="text-center mb-5">
           <h2 class="display-5 fw-bold mb-3" style="color: var(--color-accent)">About AgeCalc</h2>
